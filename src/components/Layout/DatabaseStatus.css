@@ -1,0 +1,35 @@
+.db-status-banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 20px;
+    font-size: 0.85rem;
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--card-bg);
+}
+
+.status-main {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+}
+
+.status-icon {
+    width: 16px;
+    height: 16px;
+}
+
+.status-desc {
+    opacity: 0.8;
+}
+
+.status-connected .status-text { color: #10b981; }
+.status-warning .status-text { color: #f59e0b; }
+.status-info .status-text { color: #3b82f6; }
+.status-error .status-text { color: #ef4444; }
+
+.status-connected { background-color: rgba(16, 185, 129, 0.05); }
+.status-warning { background-color: rgba(245, 158, 11, 0.05); }
+.status-info { background-color: rgba(59, 130, 246, 0.05); }
+.status-error { background-color: rgba(239, 68, 68, 0.05); }

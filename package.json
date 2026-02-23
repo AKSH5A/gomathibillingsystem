@@ -1,0 +1,63 @@
+{
+    "name": "gomathi-surgicals-billing",
+    "version": "1.0.0",
+    "description": "Professional Desktop Billing Software for Gomathi Surgicals",
+    "main": "electron.js",
+    "scripts": {
+        "start": "react-scripts start",
+        "build": "react-scripts build",
+        "test": "react-scripts test",
+        "eject": "react-scripts eject",
+        "electron": "electron .",
+        "server": "node server.js",
+        "dev": "concurrently \"npm run server\" \"set ELECTRON_START_URL=http://localhost:3000 && npm start\" \"wait-on http://localhost:3000 && electron .\"",
+        "dist": "npm run build && electron-builder"
+    },
+    "build": {
+        "appId": "com.gomathisurgicals.billing",
+        "productName": "Gomathi Surgicals Billing System",
+        "win": {
+            "target": "nsis",
+            "icon": "public/icon.ico"
+        },
+        "directories": {
+            "output": "dist"
+        },
+        "files": [
+            "build/**/*",
+            "electron.js",
+            "database/**/*"
+        ]
+    },
+    "dependencies": {
+        "cors": "^2.8.6",
+        "date-fns": "^2.30.0",
+        "express": "^5.2.1",
+        "lucide-react": "^0.294.0",
+        "mysql2": "^3.17.4",
+        "react": "^18.2.0",
+        "react-dom": "^18.2.0",
+        "react-router-dom": "^6.20.0",
+        "recharts": "^3.7.0",
+        "xlsx": "^0.18.5"
+    },
+    "devDependencies": {
+        "concurrently": "^8.2.2",
+        "electron": "^27.1.0",
+        "electron-builder": "^24.9.1",
+        "react-scripts": "5.0.1",
+        "wait-on": "^7.2.0"
+    },
+    "browserslist": {
+        "production": [
+            ">0.2%",
+            "not dead",
+            "not op_mini all"
+        ],
+        "development": [
+            "last 1 chrome version",
+            "last 1 firefox version",
+            "last 1 safari version"
+        ]
+    }
+}

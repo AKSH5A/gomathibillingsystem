@@ -1,0 +1,304 @@
+.invoice-modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+    padding: var(--spacing-md);
+    overflow-y: auto;
+}
+
+.invoice-modal-content {
+    background-color: var(--bg-white);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    width: 100%;
+    max-width: 900px;
+    max-height: 95vh;
+    overflow-y: auto;
+}
+
+.invoice-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-lg);
+    border-bottom: 1px solid var(--border-color);
+    background-color: var(--bg-gray-50);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    justify-content: flex-end;
+}
+
+.invoice-container {
+    padding: var(--spacing-2xl);
+    background-color: white;
+}
+
+.invoice-header {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+    padding-bottom: var(--spacing-xl);
+    border-bottom: 3px solid var(--primary-blue);
+}
+
+.company-info h1 {
+    color: var(--primary-blue);
+    font-size: 2rem;
+    margin: 0 0 var(--spacing-xs) 0;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.company-subtitle {
+    color: var(--accent-green);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin: 0 0 var(--spacing-md) 0;
+}
+
+.company-address {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.invoice-meta {
+    text-align: right;
+}
+
+.invoice-meta h2 {
+    color: var(--primary-blue);
+    font-size: 1.75rem;
+    margin: 0 0 var(--spacing-md) 0;
+}
+
+.invoice-meta p {
+    font-size: 0.875rem;
+    margin: 0.25rem 0;
+    color: var(--text-primary);
+}
+
+.invoice-customer {
+    background-color: var(--bg-gray-50);
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.invoice-customer h3 {
+    color: var(--text-primary);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0 0 var(--spacing-sm) 0;
+}
+
+.invoice-customer p {
+    margin: 0.25rem 0;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+}
+
+.invoice-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: var(--spacing-xl);
+}
+
+.invoice-table thead {
+    background-color: var(--primary-blue);
+    color: white;
+}
+
+.invoice-table th {
+    padding: 0.75rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.875rem;
+}
+
+.invoice-table th:last-child,
+.invoice-table td:last-child {
+    text-align: right;
+}
+
+.invoice-table tbody tr {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.invoice-table td {
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    color: var(--text-primary);
+}
+
+.invoice-summary {
+    margin-left: auto;
+    width: 300px;
+    margin-bottom: var(--spacing-xl);
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--spacing-sm) 0;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.summary-row.grand-total {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--primary-blue);
+    padding: var(--spacing-md) 0;
+    margin-top: var(--spacing-sm);
+    border-top: 2px solid var(--primary-blue);
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+.invoice-footer {
+    text-align: center;
+    padding-top: var(--spacing-xl);
+    border-top: 1px solid var(--border-color);
+}
+
+.thank-you {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--accent-green);
+    margin: 0 0 var(--spacing-sm) 0;
+}
+
+.footer-note {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    font-style: italic;
+    margin: 0;
+}
+
+@media print {
+
+    /* Reset page */
+    @page {
+        size: A4;
+        margin: 15mm;
+    }
+
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    .invoice-modal-overlay {
+        position: static;
+        background: none;
+        padding: 0;
+        display: block;
+    }
+
+    .invoice-modal-content {
+        box-shadow: none;
+        max-width: none;
+        max-height: none;
+        border-radius: 0;
+        background: white;
+    }
+
+    .invoice-actions,
+    .no-print {
+        display: none !important;
+    }
+
+    .invoice-container {
+        padding: 0;
+        background: white;
+    }
+
+    .invoice-header {
+        border-bottom: 3px solid #2563eb;
+        page-break-after: avoid;
+    }
+
+    .company-info h1 {
+        color: #2563eb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .company-subtitle {
+        color: #10b981 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .invoice-meta h2 {
+        color: #2563eb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .invoice-customer {
+        background-color: #f9fafb !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        page-break-inside: avoid;
+    }
+
+    .invoice-table {
+        page-break-inside: avoid;
+        border-collapse: collapse;
+    }
+
+    .invoice-table thead {
+        background-color: #2563eb !important;
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .invoice-table th {
+        color: white !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .invoice-table tbody tr {
+        border-bottom: 1px solid #e5e7eb;
+        page-break-inside: avoid;
+    }
+
+    .summary-row {
+        border-bottom: 1px solid #e5e7eb;
+    }
+
+    .summary-row.grand-total {
+        color: #2563eb !important;
+        border-top: 2px solid #2563eb;
+        border-bottom: 2px solid #2563eb;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .thank-you {
+        color: #10b981 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+
+    .invoice-footer {
+        page-break-inside: avoid;
+    }
+
+    /* Ensure colors print correctly */
+    * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
