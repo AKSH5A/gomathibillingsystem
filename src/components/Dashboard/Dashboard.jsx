@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { TrendingUp, Package, AlertTriangle, Calendar, Eye } from 'lucide-react';
 import excelService from '../../services/excelService';
-import inventoryService from '../../services/inventoryService';
 import InvoicePreview from '../Billing/InvoicePreview';
 import './Dashboard.css';
 
@@ -56,7 +55,7 @@ function Dashboard() {
             setLoading(true);
 
             // Get inventory summary
-            const summary = await inventoryService.getInventorySummary();
+            const summary = await excelService.getInventorySummary();
 
             // Get today's invoices
             const invoices = await excelService.getInvoices();
@@ -68,9 +67,9 @@ function Dashboard() {
             const todaySales = todayInvoices.reduce((sum, inv) => sum + (Number(inv.GrandTotal) || 0), 0);
 
             // Get alerts
-            const lowStock = await inventoryService.getLowStockProducts();
-            const expiring = await inventoryService.getExpiringProducts(30);
-            const expired = await inventoryService.getExpiredProducts();
+            const lowStock = await excelService.getLowStockProducts();
+            const expiring = await excelService.getExpiringProducts(30);
+            const expired = await excelService.getExpiredProducts();
 
             const alertsList = [
                 ...expired.map(p => ({ type: 'error', message: `${p.ProductName} has expired!` })),

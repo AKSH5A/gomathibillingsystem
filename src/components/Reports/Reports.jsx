@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { FileText, Download, Calendar, Eye } from 'lucide-react';
 import excelService from '../../services/excelService';
-import inventoryService from '../../services/inventoryService';
 import InvoicePreview from '../Billing/InvoicePreview';
 import * as XLSX from 'xlsx';
 import './Reports.css';
@@ -14,6 +13,7 @@ function Reports() {
     });
     const [reportData, setReportData] = useState(null);
     const [loading, setLoading] = useState(false);
+    const [selectedInvoice, setSelectedInvoice] = useState(null);
     useEffect(() => {
         const syncChannel = new BroadcastChannel('gomathi_sync');
 
@@ -44,8 +44,14 @@ function Reports() {
         try {
             const invoices = await excelService.getInvoices();
             const filtered = invoices.filter(inv => {
-                const invDate = new Date(inv.Date).toISOString().split('T')[0];
-                return invDate >= dateRange.start && invDate <= dateRange.end;
+                if (!inv.Date) return false;
+                try {
+                    const invDate = new Date(inv.Date).toISOString().split('T')[0];
+                    return invDate >= dateRange.start && invDate <= dateRange.end;
+                } catch (e) {
+                    console.warn('Reports: Invalid date encountered:', inv.Date);
+                    return false;
+                }
             });
 
             const totalSales = filtered.reduce((sum, inv) => sum + (Number(inv.GrandTotal) || 0), 0);
@@ -79,13 +85,13 @@ function Reports() {
             let title = '';
 
             if (type === 'lowstock') {
-                data = await inventoryService.getLowStockProducts();
+                data = await excelService.getLowStockProducts();
                 title = 'Low Stock Products';
             } else if (type === 'expiring') {
-                data = await inventoryService.getExpiringProducts(90);
+                data = await excelService.getExpiringProducts(90);
                 title = 'Expiring Products (Next 90 days)';
             } else if (type === 'expired') {
-                data = await inventoryService.getExpiredProducts();
+                data = await excelService.getExpiredProducts();
                 title = 'Expired Products';
             }
 

@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { Plus, Search, Edit, Trash2, AlertCircle } from 'lucide-react';
 import ProductForm from './ProductForm';
 import excelService from '../../services/excelService';
-import inventoryService from '../../services/inventoryService';
 import authService from '../../services/authService';
 import './ProductList.css';
 
@@ -55,11 +54,20 @@ function ProductList() {
             loadProducts();
         }, 30000);
 
+        const handleStorageChange = (event) => {
+            if (event.key === 'gomathi_sync_time') {
+                console.log('ProductList: Storage update detected, refreshing...');
+                loadProducts();
+            }
+        };
+
         window.addEventListener('data-updated', handleDataUpdate);
+        window.addEventListener('storage', handleStorageChange);
         syncChannel.addEventListener('message', handleSync);
 
         return () => {
             window.removeEventListener('data-updated', handleDataUpdate);
+            window.removeEventListener('storage', handleStorageChange);
             syncChannel.removeEventListener('message', handleSync);
             syncChannel.close();
             clearInterval(pollInterval);

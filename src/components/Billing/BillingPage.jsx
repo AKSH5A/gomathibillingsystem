@@ -49,12 +49,47 @@ function BillingPage() {
             }
         };
 
+        const handleDataUpdate = () => {
+            console.log('BillingPage: Local data update detected, refreshing products...');
+            loadProducts();
+        };
+
+        const handleStorageChange = (event) => {
+            if (event.key === 'gomathi_sync_time') {
+                console.log('BillingPage: Storage update detected, refreshing products...');
+                loadProducts();
+            }
+        };
+
         syncChannel.addEventListener('message', handleSyncMessage);
+        window.addEventListener('data-updated', handleDataUpdate);
+        window.addEventListener('storage', handleStorageChange);
 
         return () => {
             syncChannel.removeEventListener('message', handleSyncMessage);
+            window.removeEventListener('data-updated', handleDataUpdate);
+            window.removeEventListener('storage', handleStorageChange);
         };
     }, [syncChannel]);
+
+    // Lookup customer by mobile number
+    useEffect(() => {
+        const lookupCustomer = async () => {
+            if (customerDetails.mobile && customerDetails.mobile.length >= 10) {
+                try {
+                    const name = await excelService.getCustomerByMobile(customerDetails.mobile);
+                    if (name && !customerDetails.name) {
+                        setCustomerDetails(prev => ({ ...prev, name }));
+                    }
+                } catch (error) {
+                    console.error('Customer lookup failed:', error);
+                }
+            }
+        };
+
+        const timer = setTimeout(lookupCustomer, 500);
+        return () => clearTimeout(timer);
+    }, [customerDetails.mobile]);
 
     const isExpired = (expiryDate) => {
         if (!expiryDate) return false;
@@ -225,12 +260,6 @@ function BillingPage() {
 
             // Reload products to update stock locally
             loadProducts();
-
-            // Dispatch global event for other components in same tab
-            window.dispatchEvent(new CustomEvent('data-updated'));
-
-            // Send sync message to other tabs
-            syncChannel.postMessage('data-updated');
         } catch (error) {
             console.error('Error saving invoice:', error);
             alert('Failed to save invoice: ' + error.message);

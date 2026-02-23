@@ -13,7 +13,7 @@ function Settings() {
     React.useEffect(() => {
         const checkStatus = async () => {
             try {
-                const isConfigured = isElectronMode && await (await import('../../services/mysqlService')).default.isConfigured();
+                const isConfigured = await excelService.isMySQLConfigured();
                 setMysqlStatus(isConfigured ? 'connected' : 'disconnected');
             } catch (e) {
                 setMysqlStatus('error');
@@ -43,8 +43,7 @@ function Settings() {
 
         setSyncing(true);
         try {
-            const mysql = (await import('../../services/mysqlService')).default;
-            const results = await mysql.syncLocalDataToMySQL();
+            const results = await excelService.syncLocalDataToMySQL();
             alert(`Sync completed!\n- Products added: ${results.products}\n- Invoices added: ${results.invoices}\n\n${results.errors.length > 0 ? 'Note: Some errors occurred (check console)' : ''}`);
         } catch (error) {
             console.error('Manual sync failed:', error);

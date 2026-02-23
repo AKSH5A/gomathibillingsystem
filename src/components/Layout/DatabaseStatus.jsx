@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import excelService from '../../services/excelService';
-import mysqlService from '../../services/mysqlService';
 import { Database, AlertTriangle, ShieldCheck, Globe } from 'lucide-react';
 import './DatabaseStatus.css';
 
@@ -14,20 +13,15 @@ const DatabaseStatus = () => {
                 const isEl = excelService.isElectronMode;
                 setIsElectron(isEl);
 
+                const isConfigured = await excelService.isMySQLConfigured();
+
                 if (!isEl) { // Browser mode
-                    try {
-                        const isMySQL = await mysqlService.isConfigured();
-                        if (isMySQL) {
-                            setStatus('connected'); // Browser connected to MySQL
-                        } else {
-                            setStatus('browser'); // Browser, session only
-                        }
-                    } catch (e) {
-                        console.error('Browser mode MySQL check failed:', e);
-                        setStatus('error');
+                    if (isConfigured) {
+                        setStatus('connected');
+                    } else {
+                        setStatus('browser');
                     }
                 } else { // Electron mode
-                    const isConfigured = await mysqlService.isConfigured();
                     setStatus(isConfigured ? 'connected' : 'excel-fallback');
                 }
             } catch (e) {
